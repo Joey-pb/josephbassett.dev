@@ -193,6 +193,18 @@
                     <button class="btn" type="submit">Send</button>
                 </form>
             </section>
+
+            <!-- Overlay (renders only if there is a flash message) -->
+            <div id="sendMailOverlay" class="overlay-backdrop" hidden>
+                <div class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="sendMailOverlayTitle">
+                    <h3 id="sendMailOverlayTitle">Message Status</h3>
+                    <p id="sendMailOverlayMessage">...</p>
+                    <div class="overlay-actions">
+                        <button type="button" class="btn" id="sendMailOverlayClose">Close</button>
+                    </div>
+                </div>
+            </div>
+
         </main>
     </div>
         <footer class="full-width">
