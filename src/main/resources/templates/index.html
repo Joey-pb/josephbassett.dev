@@ -183,6 +183,7 @@
                 <h2>Send Some Bits.</h2>
                 <!--/*@thymesVar id="emailDetails" type="dev.josephbassett.portfoliowebsite.model.EmailDetails"*/-->
                 <form th:action="@{/sendMail}" th:object="${emailDetails}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                     <input type="email" th:field="*{senderEmail}" placeholder="Email Address" required>
                     <input type="text" th:field="*{senderName}" placeholder="Name" required>
                     <input type="text" th:field="*{subject}" placeholder="Subject" required>
