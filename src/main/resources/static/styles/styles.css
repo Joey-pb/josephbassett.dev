@@ -100,59 +100,17 @@ section {
     padding-bottom: 10rem;
 }
 
+section h2 {
+    padding-bottom: 1.5rem;
+    color: var(--clr-accent);
+}
+
+
 #about, #projects, #education {
     scroll-margin-top: 250px;
 }
 
-
-
-.page-container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    max-width: 1000px;
-    padding-inline: 3rem;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.grid-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    align-items: center;
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    /*padding: 20px;*/
-}
-
-.flex-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-}
-
-.wrapper-half-width {
-    width: 60ch;
-}
-
-.full-width {
-    width: 100%;
-}
-
-.social-links {
-    margin-right: auto;
-    display: flex;
-    gap: 0.5rem;
-
-    color: var(--clr-accent);
-}
-
-.social-link:hover {
-    color: var(--clr-primary);
-}
+/* Navigation*/
 
 nav {
     position: sticky;
@@ -196,6 +154,20 @@ nav {
     color: var(--clr-accent);
 }
 
+.social-links {
+    margin-right: auto;
+    display: flex;
+    gap: 0.5rem;
+
+    color: var(--clr-accent);
+}
+
+.social-link:hover {
+    color: var(--clr-primary);
+}
+
+/* Header*/
+
 .header {
     display: flex;
     gap: 2rem;
@@ -208,10 +180,6 @@ nav {
     margin-left: auto;
 }
 
-section h2 {
-    padding-bottom: 1.5rem;
-    color: var(--clr-accent);
-}
 
 .logo {
     text-align: right;
@@ -229,6 +197,8 @@ section h2 {
     font-weight: 400;
     color: var(--clr-accent);
 }
+
+/* About */
 
 .headshot {
     max-width: 300px;
@@ -392,6 +362,43 @@ footer {
 }
 
 /* Utility Classes*/
+
+.page-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    max-width: 1000px;
+    padding-inline: 3rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.grid-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    align-items: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    /*padding: 20px;*/
+}
+
+.flex-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.wrapper-half-width {
+    width: 60ch;
+}
+
+.full-width {
+    width: 100%;
+}
+
 .full-page {
     min-height: 100vh;
 }
