@@ -43,7 +43,7 @@ public class EmailServiceImpl implements EmailService{
             helper.setReplyTo(emailDetails.getSenderEmail());
             helper.setTo(recipientEmail);
             helper.setFrom(recipientEmail, emailDetails.getSenderName());
-            helper.setSubject(emailDetails.getSenderName() + ": " + emailDetails.getSubject());
+            helper.setSubject(emailDetails.getSubject());
             helper.setText(emailBody);
 
             javaMailSender.send(message);
