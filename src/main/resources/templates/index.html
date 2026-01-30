@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/html">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -181,10 +181,12 @@
 
             <section class="contact" id="contact">
                 <h2>Send Some Bits.</h2>
-                <form action="mailto:" method="post" enctype="text/plain">
-                    <input type="email" name="email" placeholder="Email Address" required>
-                    <input type="text" name="subject" placeholder="Subject" required>
-                    <textarea name="message" placeholder="Message" rows="10" required></textarea>
+                <!--/*@thymesVar id="emailDetails" type="dev.josephbassett.portfoliowebsite.model.EmailDetails"*/-->
+                <form th:action="@{/sendMail}" th:object="${emailDetails}" method="post">
+                    <input type="email" th:field="*{senderEmail}" placeholder="Email Address" required>
+                    <input type="text" th:field="*{senderName}" placeholder="Name" required>
+                    <input type="text" th:field="*{subject}" placeholder="Subject" required>
+                    <textarea th:field="*{message}" placeholder="Message" rows="10" required></textarea>
                     <button class="btn" type="submit">Send</button>
                 </form>
             </section>
