@@ -6,6 +6,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -21,30 +23,37 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
+    private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
+
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/sendMail", "/styles/**", "/js/**", "/assets/**").permitAll()
-                        .requestMatchers("/error").permitAll()
-                .anyRequest().denyAll())
-                .csrf(csrf -> csrf
-                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                )
-                // Touch the token early so it gets created before the response is committed
-                .addFilterAfter(new OncePerRequestFilter() {
-                    @Override
-                    protected void doFilterInternal(
-                            @NonNull HttpServletRequest request,
-                            @NonNull HttpServletResponse response,
-                            @NonNull FilterChain filterChain
-                    ) throws ServletException, IOException {
-                        CsrfToken token = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
-                        if (token != null) {
-                            token.getToken();
+    SecurityFilterChain securityFilterChain(HttpSecurity http) {
+        try {
+            return http.authorizeHttpRequests(auth -> auth
+                            .requestMatchers("/", "/sendMail", "/styles/**", "/js/**", "/assets/**").permitAll()
+                            .requestMatchers("/error").permitAll()
+                            .anyRequest().denyAll())
+                    .csrf(csrf -> csrf
+                            .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                    )
+                    // Touch the token early so it gets created before the response is committed
+                    .addFilterAfter(new OncePerRequestFilter() {
+                        @Override
+                        protected void doFilterInternal(
+                                @NonNull HttpServletRequest request,
+                                @NonNull HttpServletResponse response,
+                                @NonNull FilterChain filterChain
+                        ) throws ServletException, IOException {
+                            CsrfToken token = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
+                            if (token != null) {
+                                token.getToken();
+                            }
+                            filterChain.doFilter(request, response);
                         }
-                        filterChain.doFilter(request, response);
-                    }
-                }, CsrfFilter.class)
-                .build();
+                    }, CsrfFilter.class)
+                    .build();
+        } catch (Exception e) {
+            log.error("Error configuring security filter chain", e);
+            throw new RuntimeException(e);
+        }
     }
 }
