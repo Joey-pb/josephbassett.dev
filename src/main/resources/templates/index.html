@@ -12,12 +12,12 @@
     <script src="https://kit.fontawesome.com/0b16137b16.js" crossorigin="anonymous"></script>
 
     <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <script type="text/javascript" th:src="@{js/actions.js}"></script>
+    <script type="text/javascript" th:src="@{/js/actions.js}"></script>
+
+<!--    TODO: Google Analytics-->
 
 </head>
 <body>
-
-
     <nav>
         <div class="nav-wrapper">
             <div class="social-links">
@@ -40,7 +40,8 @@
             </div>
             <div class="wrapper-half-width">
                 <p>
-                    I enjoy building full-stack applications that span mobile, web, and cloud platforms. From backend APIs to Android apps, I love tackling the full picture — architecting systems, implementing designs, and deploying solutions. Whether it's Java and Spring Boot on the backend or crafting user experiences on the frontend, I get excited about creating software that works seamlessly and makes an impact.
+                    <!--TODO: Change filler text-->
+                    I enjoy building full-stack applications that span mobile, web, and cloud platforms. From backend APIs to Android apps, I love tackling the full picture — architecting systems, implementing designs, and deploying solutions.<br><br> Whether it's Java and Spring Boot on the backend or crafting user experiences on the frontend, I get excited about creating software that works seamlessly and makes an impact.
                 </p>
             </div>
             <a href="#contact" class="btn cta">Get In Touch</a>
@@ -64,7 +65,7 @@
                 <div class="project-card">
                     <div class="project-img">
                         <div class="img">
-                            <img th:src="@{assets/images/frontier_companion_web.png}" alt="Frontier Companion Mobile App"/>
+                            <img th:src="@{/assets/images/frontier_companion_web.png}" alt="Frontier Companion Mobile App"/>
                         </div>
                     </div>
                     <div class="project-text">
@@ -74,12 +75,13 @@
                                 <li>Android</li>
                                 <li>Java</li>
                                 <li>Spring Boot</li>
+                                <li>Room Db</li>
                                 <li>PostgreSQL</li>
                             </ul>
                         </div>
                         <div class="project-description">
                             <p>
-                                The Frontier Companion is a full-stack Android application for the Frontier Culture Museum of Virginia, enabling visitors to explore outdoor exhibits through GPS-enabled interactive mapping. The system integrates three primary components: an Android mobile application with local Room database (SQLite) storage, a Spring Boot REST API backend, and a PostgreSQL database with PgVector for semantic search operations.
+                                The Frontier Companion is a full-stack Android application for the Frontier Culture Museum of Virginia, enabling visitors to explore outdoor exhibits through GPS-enabled interactive mapping. The system integrates three primary components: an Android mobile application with local Room database storage, a Spring Boot REST API backend, and a PostgreSQL database with PgVector for semantic search operations.
                             </p>
                         </div>
                         <a href="https://github.com/Joey-pb/FrontierCompanion" class="btn" target="_blank">GitHub</a>
@@ -92,8 +94,8 @@
                 <h2>Technologies I'm Working With.</h2>
                 <p>
                     My growth as a developer comes from my drive to constantly learn and keep building. Every project is an opportunity to learn something new and find improved ways to solve problems. Right now, I'm primarily working with Java and Spring Boot for building scalable systems and have been diving into this brave new world of AI services.
-
-                    The best part about developing software — there's always something to discover.
+                    <br><br>
+                    The best part about developing software — developing myself.
                 </p>
             </div>
                 <ul class="dev-badges">
@@ -183,10 +185,10 @@
                 <h2>Send Some Bits.</h2>
                 <!--/*@thymesVar id="emailDetails" type="dev.josephbassett.portfoliowebsite.model.EmailDetails"*/-->
                 <form th:action="@{/sendMail}" th:object="${emailDetails}" method="post">
-                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                    <input type="email" th:field="*{senderEmail}" placeholder="Email Address" required>
-                    <input type="text" th:field="*{senderName}" placeholder="Name" required>
-                    <input type="text" th:field="*{subject}" placeholder="Subject" required>
+<!--                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">-->
+                    <input type="email" th:field="*{senderEmail}" placeholder="Email Address (required)" required>
+                    <input type="text" th:field="*{senderName}" placeholder="Name (required)" required>
+                    <input type="text" th:field="*{subject}" placeholder="Subject (required)" required>
                     <textarea th:field="*{message}" placeholder="Message" rows="10" required></textarea>
                     <button class="btn" type="submit">Send</button>
                 </form>
@@ -196,7 +198,6 @@
         <footer class="full-width">
             <div>
              This site is built with
-                <a href="https://www.figma.com/" target="_blank">Figma</a>,
                 <a href="https://www.thymeleaf.org/" target="_blank">Thymeleaf</a>,
                 <a href="https://spring.io/projects/spring-boot" target="_blank">Spring Boot</a>, and
                 <a href="https://www.mysql.com/" target="_blank">MySQL</a>.
