@@ -52,7 +52,7 @@ public class EmailServiceImpl implements EmailService{
             return "Error sending email: " + e.getMessage();
         }
 
-        log.info("Email sent from: " + emailDetails.getSenderEmail());
-        return "Your message has been sent.";
+        log.info("Email sent successfully from {}", emailDetails.senderEmail);
+        return "Your bits have been sent!";
     }
 }
