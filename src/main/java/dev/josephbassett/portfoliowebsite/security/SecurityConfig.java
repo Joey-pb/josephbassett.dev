@@ -29,7 +29,7 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         try {
             return http.authorizeHttpRequests(auth -> auth
-                            .requestMatchers("/", "/sendMail", "/styles/**", "/js/**", "/assets/**").permitAll()
+                            .requestMatchers("/", "/sendMail", "/styles/**", "/js/**", "/assets/**", "/favicon.ico").permitAll()
                             .requestMatchers("/error").permitAll()
                             .anyRequest().denyAll())
                     .csrf(csrf -> csrf
