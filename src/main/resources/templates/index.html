@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph Bassett</title>
+    <link th:href="@{/styles/styles.css}" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/0b16137b16.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <script type="text/javascript" th:src="@{js/actions.js}"></script>
+
+</head>
+<body>
+
+
+    <nav>
+        <div class="nav-wrapper">
+            <div class="social-links">
+                <a class="social-link" href="https://github.com/Joey-pb" target="_blank"><i class="fab fa-github fa-xl"></i></a>
+                <a class="social-link" href="https://www.linkedin.com/in/j-bassett" target="_blank"><i class="fab fa-linkedin fa-xl"></i></a>
+            </div>
+            <div class="nav-links">
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#projects">Projects</a>
+                <a class="nav-link" href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <header class="header full-page" id="header">
+            <div class="logo">
+                <h1 class="name">Joseph Bassett</h1>
+                <h2 class="tagline">I build software.</h2>
+            </div>
+            <div class="wrapper-half-width">
+                <p>
+                    I enjoy building full-stack applications that span mobile, web, and cloud platforms. From backend APIs to Android apps, I love tackling the full picture — architecting systems, implementing designs, and deploying solutions. Whether it's Java and Spring Boot on the backend or crafting user experiences on the frontend, I get excited about creating software that works seamlessly and makes an impact.
+                </p>
+            </div>
+            <a href="#contact" class="btn cta">Get In Touch</a>
+        </header>
+
+        <main>
+            <section class="grid-wrapper fade-section" id="about">
+                <div>
+                    <h2>A Little About Myself.</h2>
+                        <p>
+                            I enjoy building full-stack applications that span mobile, web, and cloud platforms. From backend APIs to Android apps, I love tackling the full picture — architecting systems, implementing designs, and deploying solutions. Whether it's Java and Spring Boot on the backend or crafting user experiences on the frontend, I get excited about creating software that works seamlessly and makes an impact.
+                        </p>
+                </div>
+                <div class="headshot">
+                    <div class="headshot-offset"></div>
+                </div>
+            </section>
+
+            <section class="project fade-section" id="projects">
+                <h2>Things I've Been Working On.</h2>
+                <div class="project-card">
+                    <div class="project-img">
+                        <div class="img">
+                            <img th:src="@{assets/images/frontier_companion_web.png}" alt="Frontier Companion Mobile App"/>
+                        </div>
+                    </div>
+                    <div class="project-text">
+                        <div class="project-heading">
+                            <h2 class="project-title">Frontier Companion</h2>
+                            <ul class="project-badges">
+                                <li>Android</li>
+                                <li>Java</li>
+                                <li>Spring Boot</li>
+                                <li>PostgreSQL</li>
+                            </ul>
+                        </div>
+                        <div class="project-description">
+                            <p>
+                                The Frontier Companion is a full-stack Android application for the Frontier Culture Museum of Virginia, enabling visitors to explore outdoor exhibits through GPS-enabled interactive mapping. The system integrates three primary components: an Android mobile application with local Room database (SQLite) storage, a Spring Boot REST API backend, and a PostgreSQL database with PgVector for semantic search operations.
+                            </p>
+                        </div>
+                        <a href="https://github.com/Joey-pb/FrontierCompanion" class="btn" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid-wrapper fade-section" id="technologies">
+            <div>
+                <h2>Technologies I'm Working With.</h2>
+                <p>
+                    My growth as a developer comes from my drive to constantly learn and keep building. Every project is an opportunity to learn something new and find improved ways to solve problems. Right now, I'm primarily working with Java and Spring Boot for building scalable systems and have been diving into this brave new world of AI services.
+
+                    The best part about developing software — there's always something to discover.
+                </p>
+            </div>
+                <ul class="dev-badges">
+                   <li class="icon-badge">
+                       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" />
+                        <p>Java</p>
+                   </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" />
+                        <p>Python</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" />
+                        <p>HTML/CSS</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" />
+                        <p>TypeScript</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" />
+                        <p>JavaScript</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" />
+                        <p>Spring</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="" />
+                        <p>Android</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" alt="" />
+                        <p>Angular</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" />
+                        <p>PostgreSQL</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" />
+                        <p>MySQL</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="" />
+                        <p>SQLite</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" />
+                        <p>Git</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" />
+                        <p>Docker</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" />
+                        <p>AWS</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" alt="" />
+                        <p>Firebase</p>
+                    </li>
+                    <li class="icon-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="" />
+                        <p>Google Cloud</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="grid-wrapper fade-section" id="education">
+                <div>
+                <h2>Education & Certifications.</h2>
+                <h3>Bachelor of Science in Software Engineering</h3>
+                <p><i>Western Governors University</i></p>
+                </div>
+                <div>
+                    <ul class="dev-badges">
+                        <li class="icon-badge">CompTia Project+</li>
+                        <li class="icon-badge">ITIL v4 Foundation</li>
+                        <li class="icon-badge">AWS Certified Cloud Practitioner</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="contact" id="contact">
+                <h2>Send Some Bits.</h2>
+                <form action="mailto:" method="post" enctype="text/plain">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <input type="text" name="subject" placeholder="Subject" required>
+                    <textarea name="message" placeholder="Message" rows="10" required></textarea>
+                    <button class="btn" type="submit">Send</button>
+                </form>
+            </section>
+        </main>
+    </div>
+        <footer class="full-width">
+            <div>
+             This site is built with
+                <a href="https://www.figma.com/" target="_blank">Figma</a>,
+                <a href="https://www.thymeleaf.org/" target="_blank">Thymeleaf</a>,
+                <a href="https://spring.io/projects/spring-boot" target="_blank">Spring Boot</a>, and
+                <a href="https://www.mysql.com/" target="_blank">MySQL</a>.
+                <br> Copyright &copy; 2026 Joseph Bassett
+            </div>
+        </footer>
+</body>
+</html>
