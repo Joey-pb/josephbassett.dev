@@ -324,6 +324,7 @@ nav {
 }
 
 .project-description {
+    max-width: 75ch;
     padding: 1rem;
     border-radius: .5rem;
 
