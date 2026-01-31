@@ -249,7 +249,7 @@ nav {
     max-width: inherit;
     margin: auto;
     border: 2px solid var(--clr-accent);
-    transform: translate(3%, -3%) ;
+    transform: translate(3%, -3%);
 
 }
 
@@ -279,12 +279,22 @@ nav {
 
 .project-img {
     max-width: 50%;
-    padding: 2rem;
+    padding: .5rem;
     background-color: rgb(var(--rgb-accent), 0.5);
 }
 
-.project-img > .img {
-    max-width: 200px;
+.offset-border {
+    border-top: 1px solid var(--clr-accent);
+    border-bottom: 1px solid var(--clr-accent);
+    border-left: 1px solid var(--clr-accent);
+    padding: 2rem;
+}
+
+@media screen and (max-width: 600px) {
+    .offset-border {
+        border-bottom: 0;
+        border-right: 1px solid var(--clr-accent);
+    }
 }
 
 .project-text {
@@ -320,6 +330,7 @@ nav {
 
 @media screen and (max-width: 600px) {
     .project-heading {
+        width: 100%;
         padding: 0.5rem 1rem;
         border-radius: .2rem;
         background-color: rgb(var(--rgb-card));
