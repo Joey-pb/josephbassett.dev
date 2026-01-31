@@ -105,7 +105,7 @@ section {
 }
 
 @media screen and (max-width: 600px) {
-    section {padding-bottom: 2rem;}
+    section {padding-bottom: 4rem;}
 }
 
 section h2 {
@@ -219,6 +219,12 @@ nav {
     color: var(--clr-secondary);
 }
 
+@media screen and (max-width: 400px) {
+    .name {
+        font-size: 2rem;
+    }
+}
+
 .tagline {
     font-weight: 400;
     color: var(--clr-accent);
@@ -263,6 +269,14 @@ nav {
     flex-direction: column;
 }
 
+@media screen and (max-width: 600px) {
+    .project-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
 .project-img {
     max-width: 50%;
     padding: 2rem;
@@ -296,12 +310,6 @@ nav {
         position: static;
         max-width: 60ch;
     }
-
-    .project-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
 }
 
 .project-heading {
@@ -313,6 +321,7 @@ nav {
 @media screen and (max-width: 600px) {
     .project-heading {
         padding: 0.5rem 1rem;
+        border-radius: .2rem;
         background-color: rgb(var(--rgb-card));
 
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
@@ -340,7 +349,7 @@ nav {
 
 @media screen and (max-width: 600px) {
     .project-description {
-        border-radius: 0;
+        border-radius: .2rem;
     }
 }
 
@@ -356,7 +365,9 @@ nav {
 
 @media screen and (max-width: 600px) {
     .project-badges {
-        justify-content: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        /*justify-content: center;*/
         gap: 0.5rem;
 
         min-width: 200px;
@@ -499,14 +510,13 @@ footer {
     gap: 3rem;
     max-width: 1200px;
     margin: 0 auto;
-    /*padding: 20px;*/
 }
 
 @media screen and (max-width: 850px) {
     .grid-wrapper.break-850 {
     grid-template-columns: none;
-        display: flex;
-        flex-direction: column;
+    display: flex;
+    flex-direction: column;
     }
 }
 
