@@ -367,7 +367,6 @@ nav {
     .project-badges {
         flex-wrap: wrap;
         justify-content: flex-end;
-        /*justify-content: center;*/
         gap: 0.5rem;
 
         min-width: 200px;
