@@ -294,6 +294,7 @@ nav {
 @media screen and (max-width: 600px) {
     .project-text {
         position: static;
+        max-width: 60ch;
     }
 
     .project-card {
@@ -311,8 +312,8 @@ nav {
 
 @media screen and (max-width: 600px) {
     .project-heading {
+        padding: 0.5rem 1rem;
         background-color: rgb(var(--rgb-card));
-        align-items: center;
 
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     }
@@ -321,6 +322,8 @@ nav {
 .project-title {
     padding: 0;
     color: var(--clr-secondary);
+
+    font-weight: 400;
 }
 
 .project-description {
@@ -345,7 +348,6 @@ nav {
 
 .project-badges {
     display: flex;
-    flex-wrap: wrap;
     justify-content: flex-start;
     gap: 1rem;
 
@@ -366,6 +368,7 @@ nav {
 .project-badges li {
     color: var(--clr-accent);
     font-family: var(--font-secondary), monospace;
+    white-space: nowrap;
 }
 
 .icon-badge {
