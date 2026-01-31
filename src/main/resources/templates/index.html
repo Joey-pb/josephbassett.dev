@@ -190,7 +190,7 @@
                     <input type="text" th:field="*{senderName}" placeholder="Name (required)" required>
                     <input type="text" th:field="*{subject}" placeholder="Subject (required)" required>
                     <textarea th:field="*{message}" placeholder="Message" rows="10" required></textarea>
-                    <button class="btn" type="submit">Send</button>
+                    <button class="btn" type="submit" id="sendMailBtn">Send</button>
                 </form>
             </section>
 
@@ -198,7 +198,7 @@
             <div id="sendMailOverlay" class="overlay-backdrop" hidden>
                 <div class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="sendMailOverlayTitle">
                     <h3 id="sendMailOverlayTitle">Message Status</h3>
-                    <p id="sendMailOverlayMessage">...</p>
+                    <p id="sendMailOverlayMessage">Sending your bits...</p>
                     <div class="overlay-actions">
                         <button type="button" class="btn" id="sendMailOverlayClose">Close</button>
                     </div>
