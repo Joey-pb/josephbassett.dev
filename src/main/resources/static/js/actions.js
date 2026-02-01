@@ -50,10 +50,13 @@ document.addEventListener("DOMContentLoaded", () => {
             headers: { Accept: "application/json" },
         });
 
-        const data = await res.json(); // expects { statusMessage: "..." }
-        console.log(data);
+        const data = await res.json();
 
-        messageEl.textContent = data.statusMessage;
-
+        if (data.ok === true) {
+            messageEl.textContent = "Your bits have been sent!";
+            form.reset();
+        } else {
+            messageEl.textContent = "There was a problem sending your bits.";
+        }
     });
 });
