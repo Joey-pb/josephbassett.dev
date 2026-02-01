@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 //  Form Status Message
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector('form[action$="/sendMail"]');
+    const formBtn = document.getElementById("sendMailBtn");
     const overlay = document.getElementById("sendMailOverlay");
     const messageEl = document.getElementById("sendMailOverlayMessage");
     const closeBtn = document.getElementById("sendMailOverlayClose");
@@ -34,10 +35,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     closeBtn.addEventListener("click", () => {
         overlay.hidden = true;
+        formBtn.disabled = false;
     });
 
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
+
+        overlay.hidden = false;
+        formBtn.disabled = true;
 
         const res = await fetch(form.action, {
             method: "POST",
@@ -45,9 +50,13 @@ document.addEventListener("DOMContentLoaded", () => {
             headers: { Accept: "application/json" },
         });
 
-        const data = await res.json(); // expects { statusMessage: "..." }
+        const data = await res.json();
 
-        messageEl.textContent = data.statusMessage;
-        overlay.hidden = false;
+        if (data.ok === true) {
+            messageEl.textContent = "Your bits have been sent!";
+            form.reset();
+        } else {
+            messageEl.textContent = "There was a problem sending your bits.";
+        }
     });
 });

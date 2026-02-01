@@ -1,58 +1,74 @@
 package dev.josephbassett.portfoliowebsite.service;
 
+import com.mailjet.client.ClientOptions;
+import com.mailjet.client.MailjetClient;
+import com.mailjet.client.transactional.SendContact;
+import com.mailjet.client.transactional.SendEmailsRequest;
+import com.mailjet.client.transactional.TransactionalEmail;
 import dev.josephbassett.portfoliowebsite.model.EmailDetails;
-import jakarta.mail.internet.MimeMessage;
-import lombok.RequiredArgsConstructor;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.javamail.JavaMailSender;
-import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
+import java.util.Map;
+
 @Service
-@RequiredArgsConstructor
 public class EmailServiceImpl implements EmailService{
-    private static final Logger log = LogManager.getLogger(EmailServiceImpl.class);
-    private final JavaMailSender javaMailSender;
+    private static final Logger log = LoggerFactory.getLogger(EmailServiceImpl.class);
 
     @Value("${mail.recipient}")
     private String recipientEmail;
+    private final MailjetClient client;
 
-    private String emailBodyTemplate = """
-            Email: %s
-            Name: %s
-            Subject: %s
-            
-            Message: %s
-            """;
+    private final String emailBodyTemplate = """
+        Email: %s
+        Name: %s
+        Subject: %s
 
+        Message: %s
+        """;
+
+    public EmailServiceImpl(
+            @Value("${mailjet.api.key}") String apiKey,
+            @Value("${mailjet.secret.key}") String secretKey
+    ) {
+        ClientOptions options = ClientOptions.builder()
+                .apiKey(apiKey)
+                .apiSecretKey(secretKey)
+                .build();
+
+        this.client = new MailjetClient(options);
+    }
 
     @Override
-    public String sendEmail(EmailDetails emailDetails) {
-        String emailBody = String.format(emailBodyTemplate,
-                emailDetails.getSenderEmail(),
-                emailDetails.getSenderName(),
-                emailDetails.getSubject(),
-                emailDetails.getMessage());
-
+    public Map<String, Boolean> sendEmail(EmailDetails emailDetails) {
         try {
-            MimeMessage message = javaMailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(message, true);
+            TransactionalEmail email = TransactionalEmail
+                    .builder()
+                    .to(new SendContact(recipientEmail))
+                    .from(new SendContact(recipientEmail, emailDetails.getSenderName()))
+                    .replyTo(new SendContact(emailDetails.getSenderEmail()))
+                    .subject(emailDetails.getSubject())
+                    .textPart(String.format(emailBodyTemplate,
+                            emailDetails.getSenderEmail(),
+                            emailDetails.getSenderName(),
+                            emailDetails.getSubject(),
+                            emailDetails.getMessage()))
+                    .build();
 
-            helper.setReplyTo(emailDetails.getSenderEmail());
-            helper.setTo(recipientEmail);
-            helper.setFrom(recipientEmail, emailDetails.getSenderName());
-            helper.setSubject(emailDetails.getSubject());
-            helper.setText(emailBody);
+            SendEmailsRequest request = SendEmailsRequest
+                    .builder()
+                    .message(email)
+                    .build();
 
-            javaMailSender.send(message);
+            request.sendWith(client);
+
+            return Map.of("ok", true);
+
         } catch (Exception e) {
-            log.error("Error sending email", e);
-            return "Error sending email: " + e.getMessage();
+            log.error("Error sending email: ", e);
+            return Map.of("ok", false);
         }
-
-        log.info("Email sent successfully from {}", emailDetails.senderEmail);
-        return "Your bits have been sent!";
     }
 }

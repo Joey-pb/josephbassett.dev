@@ -21,17 +21,18 @@ public class EmailController {
     private final EmailService emailService;
 
     @PostMapping(value = "/sendMail", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Map<String, String>> sendMail(@Valid @ModelAttribute EmailDetails emailDetails,
+    public ResponseEntity<Map<String, Boolean>> sendMail(@Valid @ModelAttribute EmailDetails emailDetails,
                                                         BindingResult bindingResult,
                                                         RedirectAttributes redirectAttributes) {
 
         if (bindingResult.hasErrors()) {
             return ResponseEntity.badRequest()
-                    .body(Map.of("statusMessage", "Something was wrong with your bits. Fix the form and try again."));
+                    .body(Map.of("ok", false));
         }
-        String statusMessage = emailService.sendEmail(emailDetails);
-        redirectAttributes.addFlashAttribute("statusMessage", statusMessage);
-        return ResponseEntity.ok(Map.of("statusMessage", statusMessage));
+
+        boolean ok = emailService.sendEmail(emailDetails).get("ok");
+
+        return ResponseEntity.ok(Map.of("ok", ok));
 
     }
 }
