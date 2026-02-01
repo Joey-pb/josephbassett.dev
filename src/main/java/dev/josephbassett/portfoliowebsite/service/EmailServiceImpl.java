@@ -5,12 +5,13 @@ import com.mailjet.client.MailjetClient;
 import com.mailjet.client.transactional.SendContact;
 import com.mailjet.client.transactional.SendEmailsRequest;
 import com.mailjet.client.transactional.TransactionalEmail;
-import com.mailjet.client.transactional.response.SendEmailsResponse;
 import dev.josephbassett.portfoliowebsite.model.EmailDetails;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
 
 @Service
 public class EmailServiceImpl implements EmailService{
@@ -41,12 +42,12 @@ public class EmailServiceImpl implements EmailService{
     }
 
     @Override
-    public String sendEmail(EmailDetails emailDetails) {
+    public Map<String, Boolean> sendEmail(EmailDetails emailDetails) {
         try {
             TransactionalEmail email = TransactionalEmail
                     .builder()
                     .to(new SendContact(recipientEmail))
-                    .from(new SendContact("joseph@josephbassett.dev", emailDetails.getSenderName()))
+                    .from(new SendContact(recipientEmail, emailDetails.getSenderName()))
                     .replyTo(new SendContact(emailDetails.getSenderEmail()))
                     .subject(emailDetails.getSubject())
                     .textPart(String.format(emailBodyTemplate,
@@ -61,13 +62,13 @@ public class EmailServiceImpl implements EmailService{
                     .message(email)
                     .build();
 
-            SendEmailsResponse response = request.sendWith(client);
+            request.sendWith(client);
+
+            return Map.of("ok", true);
+
         } catch (Exception e) {
             log.error("Error sending email: ", e);
-            return "There was a problem sending your bits. Please try again later.";
+            return Map.of("ok", false);
         }
-
-
-        return "Your bits have been sent!";
     }
 }
