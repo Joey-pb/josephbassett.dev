@@ -2,6 +2,8 @@ package dev.josephbassett.portfoliowebsite.service;
 
 import dev.josephbassett.portfoliowebsite.model.EmailDetails;
 
+import java.util.Map;
+
 public interface EmailService {
-    String sendEmail(EmailDetails emailDetails);
+    Map<String, Boolean> sendEmail(EmailDetails emailDetails);
 }
