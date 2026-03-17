@@ -36,6 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
     closeBtn.addEventListener("click", () => {
         overlay.hidden = true;
         formBtn.disabled = false;
+        if (window.grecaptcha) {
+            grecaptcha.reset();
+        }
     });
 
     form.addEventListener("submit", async (e) => {
@@ -44,9 +47,20 @@ document.addEventListener("DOMContentLoaded", () => {
         overlay.hidden = false;
         formBtn.disabled = true;
 
+        const formData = new FormData(form);
+        const recaptchaToken = grecaptcha?.getResponse();
+
+        if (!recaptchaToken) {
+            messageEl.textContent = "Please complete the reCAPTCHA.";
+            formBtn.disabled = false;
+            return;
+        }
+
+        formData.append("g-recaptcha-response", recaptchaToken);
+
         const res = await fetch(form.action, {
             method: "POST",
-            body: new FormData(form),
+            body: formData,
             headers: { Accept: "application/json" },
         });
 
@@ -55,8 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (data.ok === true) {
             messageEl.textContent = "Your bits have been sent!";
             form.reset();
+            grecaptcha.reset();
         } else {
             messageEl.textContent = "There was a problem sending your bits.";
+            grecaptcha.reset();
+            formBtn.disabled = false;
         }
     });
 });
