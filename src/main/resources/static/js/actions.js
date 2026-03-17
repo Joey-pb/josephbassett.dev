@@ -47,21 +47,26 @@ document.addEventListener("DOMContentLoaded", () => {
         overlay.hidden = false;
         formBtn.disabled = true;
 
-        const formData = new FormData(form);
         const recaptchaToken = grecaptcha?.getResponse();
 
         if (!recaptchaToken) {
             messageEl.textContent = "Please complete the reCAPTCHA.";
+            overlay.hidden = true;
             formBtn.disabled = false;
             return;
         }
 
-        formData.append("g-recaptcha-response", recaptchaToken);
+        const formData = new FormData(form);
+
+        const csrfToken = document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1];
 
         const res = await fetch(form.action, {
             method: "POST",
             body: formData,
-            headers: { Accept: "application/json" },
+            headers: {
+                Accept: "application/json",
+                ...(csrfToken && { "X-XSRF-TOKEN": decodeURIComponent(csrfToken) }),
+            },
         });
 
         const data = await res.json();
