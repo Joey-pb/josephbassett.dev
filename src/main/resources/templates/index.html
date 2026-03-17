@@ -9,6 +9,7 @@
 
         gtag('config', 'G-NH1VDC1B6R');
     </script>
+    <script src="https://www.google.com/recaptcha/api.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joseph Bassett</title>
@@ -198,11 +199,11 @@
                     <input type="text" th:field="*{senderName}" placeholder="Name (required)" required>
                     <input type="text" th:field="*{subject}" placeholder="Subject (required)" required>
                     <textarea th:field="*{message}" placeholder="Message" rows="10" required></textarea>
+                    <div class="g-recaptcha flex-wrapper" th:attr="data-sitekey=${recaptchaSiteKey}" data-theme="dark"></div>
                     <button class="btn" type="submit" id="sendMailBtn">Send</button>
                 </form>
             </section>
 
-            <!-- Overlay (renders only if there is a flash message) -->
             <div id="sendMailOverlay" class="overlay-backdrop" hidden>
                 <div class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="sendMailOverlayTitle">
                     <h3 id="sendMailOverlayTitle">Message Status</h3>
@@ -218,9 +219,8 @@
         <footer class="full-width">
             <div>
              This site is built with
-                <a href="https://www.thymeleaf.org/" target="_blank">Thymeleaf</a>,
-                <a href="https://spring.io/projects/spring-boot" target="_blank">Spring Boot</a>, and
-                <a href="https://www.mysql.com/" target="_blank">MySQL</a>.
+                <a href="https://www.thymeleaf.org/" target="_blank">Thymeleaf</a> and
+                <a href="https://spring.io/projects/spring-boot" target="_blank">Spring Boot</a>
                 <br> Copyright &copy; 2026 Joseph Bassett
             </div>
         </footer>
